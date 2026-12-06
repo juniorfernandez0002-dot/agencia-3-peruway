@@ -12,27 +12,27 @@ function resolveMedia(subdir: 'peru' | 'intl', filename: string): string {
 
 export const BRISA_MEDIA = {
   // National Peru
-  machuPicchu: resolveMedia('peru', 'machu-picchu-classic.jpg'),
-  machuPicchuMist: resolveMedia('peru', 'machu-picchu-mist.jpg'),
-  vinicunca: resolveMedia('peru', 'vinicunca.jpg'),
-  huacachina: resolveMedia('peru', 'huacachina.jpg'),
-  paracasPlaya: resolveMedia('peru', 'playa-roja-paracas.jpg'),
-  tambopata: resolveMedia('peru', 'tambopata-macaws.jpg'),
-  lagoSandoval: resolveMedia('peru', 'lago-sandoval.jpg'),
-  mirafloresLima: resolveMedia('peru', 'miraflores-costa.jpg'),
-  cevicheLima: resolveMedia('peru', 'ceviche-peru.jpg'),
-  arequipa: resolveMedia('peru', 'arequipa-catalina.jpg'),
-  titicaca: resolveMedia('peru', 'titicaca-uros.jpg'),
-  cuscoPlaza: resolveMedia('peru', 'cusco-plaza.jpg'),
-  moray: resolveMedia('peru', 'moray-andenes.jpg'),
+  machuPicchu: resolveMedia('peru', 'machu-picchu-classic.webp'),
+  machuPicchuMist: resolveMedia('peru', 'machu-picchu-mist.webp'),
+  vinicunca: resolveMedia('peru', 'vinicunca.webp'),
+  huacachina: resolveMedia('peru', 'huacachina.webp'),
+  paracasPlaya: resolveMedia('peru', 'playa-roja-paracas.webp'),
+  tambopata: resolveMedia('peru', 'tambopata-macaws.webp'),
+  lagoSandoval: resolveMedia('peru', 'lago-sandoval.webp'),
+  mirafloresLima: resolveMedia('peru', 'miraflores-costa.webp'),
+  cevicheLima: resolveMedia('peru', 'ceviche-peru.webp'),
+  arequipa: resolveMedia('peru', 'arequipa-catalina.webp'),
+  titicaca: resolveMedia('peru', 'titicaca-uros.webp'),
+  cuscoPlaza: resolveMedia('peru', 'cusco-plaza.webp'),
+  moray: resolveMedia('peru', 'moray-andenes.webp'),
 
   // International Global
-  cartagena: resolveMedia('intl', 'cartagena-colombia.jpg'),
-  rivieraMaya: resolveMedia('intl', 'riviera-maya-mexico.jpg'),
-  puntaCana: resolveMedia('intl', 'punta-cana-caribe.jpg'),
-  rioJaneiro: resolveMedia('intl', 'rio-janeiro-brasil.jpg'),
-  patagonia: resolveMedia('intl', 'patagonia-bariloche.jpg'),
-  espana: resolveMedia('intl', 'madrid-barcelona-espana.jpg'),
-  japon: resolveMedia('intl', 'tokio-kioto-japon.jpg'),
-  paris: resolveMedia('intl', 'paris-torre-europa.jpg')
+  cartagena: resolveMedia('intl', 'cartagena-colombia.webp'),
+  rivieraMaya: resolveMedia('intl', 'riviera-maya-mexico.webp'),
+  puntaCana: resolveMedia('intl', 'punta-cana-caribe.webp'),
+  rioJaneiro: resolveMedia('intl', 'rio-janeiro-brasil.webp'),
+  patagonia: resolveMedia('intl', 'patagonia-bariloche.webp'),
+  espana: resolveMedia('intl', 'madrid-barcelona-espana.webp'),
+  japon: resolveMedia('intl', 'tokio-kioto-japon.webp'),
+  paris: resolveMedia('intl', 'paris-torre-europa.webp')
 } as const;

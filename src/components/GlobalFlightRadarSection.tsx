@@ -240,6 +240,8 @@ export const GlobalFlightRadarSection: React.FC = () => {
               <img
                 src={activeRegion.heroImage}
                 alt={activeRegion.name[lang]}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent" />

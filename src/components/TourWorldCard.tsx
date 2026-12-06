@@ -56,6 +56,7 @@ export const TourWorldCard: React.FC<TourWorldCardProps> = ({ tour, onQuickView 
             src={tour.heroImage}
             alt={tour.title[lang]}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </Link>

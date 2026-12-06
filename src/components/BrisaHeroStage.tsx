@@ -71,7 +71,6 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
     { label: 'Machu Picchu', query: 'Cusco', scope: 'nacional' as TravelScope },
     { label: 'Cartagena', query: 'Cartagena', scope: 'internacional' as TravelScope },
     { label: 'Riviera Maya', query: 'Riviera Maya', scope: 'internacional' as TravelScope },
-    { label: 'Madrid & París', query: 'Europa', scope: 'internacional' as TravelScope },
     { label: 'Tokio & Kioto', query: 'Japón', scope: 'internacional' as TravelScope }
   ];
 
@@ -133,27 +132,28 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
               {t.hero.subtitle}
             </p>
 
-            {/* Sleek Glassmorphic Search Capsule (Cohesive neutral & #0D9488 palette) */}
+            {/* Structured 2-Row Aesthetic Search Card */}
             <form
               id="brisa-search-bar"
               onSubmit={handleSearchSubmit}
-              className="bg-white border border-[#0F172A]/12 rounded-3xl p-2.5 shadow-md space-y-2.5"
+              className="bg-white border border-[#0F172A]/10 rounded-2xl p-3 shadow-[0_14px_36px_rgba(15,23,42,0.06)] space-y-2.5"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-                <div className="sm:col-span-4 bg-[#F8FAFC] rounded-2xl px-3 py-2 border border-[#0F172A]/8">
+              {/* Row 1: Scope & Destination */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="bg-[#F8FAFC] rounded-xl px-3.5 py-2.5 border border-[#0F172A]/8 focus-within:border-[#0D9488] transition-colors">
                   <label
                     htmlFor="search-scope"
-                    className="block text-[9px] font-extrabold uppercase tracking-wider text-[#0D9488]"
+                    className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488]"
                   >
                     {t.search.scopeLabel}
                   </label>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <Globe className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                  <div className="flex items-center gap-2 mt-1">
+                    <Globe className="w-4 h-4 text-[#0D9488] shrink-0" />
                     <select
                       id="search-scope"
                       value={searchScope}
                       onChange={(e) => setSearchScope(e.target.value as TravelScope)}
-                      className="w-full bg-transparent text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                      className="w-full bg-transparent text-xs sm:text-[13px] font-bold text-[#0F172A] focus:outline-none cursor-pointer truncate"
                     >
                       <option value="all">{t.hero.scopeAll}</option>
                       <option value="nacional">{t.hero.scopeNat}</option>
@@ -162,20 +162,20 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
                   </div>
                 </div>
 
-                <div className="sm:col-span-5 bg-[#F8FAFC] rounded-2xl px-3 py-2 border border-[#0F172A]/8">
+                <div className="bg-[#F8FAFC] rounded-xl px-3.5 py-2.5 border border-[#0F172A]/8 focus-within:border-[#0D9488] transition-colors">
                   <label
                     htmlFor="search-region"
-                    className="block text-[9px] font-extrabold uppercase tracking-wider text-[#0D9488]"
+                    className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488]"
                   >
                     {t.search.destLabel}
                   </label>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                  <div className="flex items-center gap-2 mt-1">
+                    <MapPin className="w-4 h-4 text-[#0D9488] shrink-0" />
                     <select
                       id="search-region"
                       value={searchRegion}
                       onChange={(e) => setSearchRegion(e.target.value)}
-                      className="w-full bg-transparent text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                      className="w-full bg-transparent text-xs sm:text-[13px] font-bold text-[#0F172A] focus:outline-none cursor-pointer truncate"
                     >
                       {regionOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -185,47 +185,56 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
                     </select>
                   </div>
                 </div>
+              </div>
 
-                <div className="sm:col-span-3">
+              {/* Row 2: Travel Date + Full-Height Aligned CTA */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
+                <div className="sm:col-span-7 bg-[#F8FAFC] rounded-xl px-3.5 py-2.5 border border-[#0F172A]/8 focus-within:border-[#0D9488] transition-colors">
+                  <label
+                    htmlFor="search-date"
+                    className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488]"
+                  >
+                    {t.search.dateLabel}
+                  </label>
+                  <div className="flex items-center gap-2 mt-1">
+                    <Calendar className="w-4 h-4 text-[#0D9488] shrink-0" />
+                    <input
+                      id="search-date"
+                      type="date"
+                      value={travelDate}
+                      onChange={(e) => setTravelDate(e.target.value)}
+                      className="w-full bg-transparent text-xs sm:text-[13px] font-bold text-[#0F172A] focus:outline-none num-tabular cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-5">
                   <button
                     type="submit"
-                    className="w-full min-h-[46px] px-4 rounded-2xl bg-[#F97316] hover:bg-[#0D9488] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                    className="w-full h-full min-h-[54px] px-4 rounded-xl bg-[#F97316] hover:bg-[#0D9488] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
                   >
-                    <Search className="w-4 h-4" />
+                    <Search className="w-4 h-4 shrink-0" />
                     <span>{t.search.submitBtn}</span>
                   </button>
                 </div>
               </div>
-
-              {/* Quick Tags + Date */}
-              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488]">
-                    {lang === 'es' ? 'Rutas:' : 'Hotspots:'}
-                  </span>
-                  {quickCityTags.map((tag) => (
-                    <Link
-                      key={tag.query}
-                      to={`/catalogo?scope=${tag.scope}&q=${encodeURIComponent(tag.query)}`}
-                      className="px-2.5 py-0.5 rounded-full bg-[#F8FAFC] hover:bg-[#0D9488] hover:text-white text-[#0F172A] border border-[#0F172A]/10 text-[11px] font-bold transition-colors"
-                    >
-                      {tag.label}
-                    </Link>
-                  ))}
-                </div>
-
-                <label className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-[#475569] cursor-pointer">
-                  <Calendar className="w-3.5 h-3.5 text-[#0D9488]" />
-                  <input
-                    type="date"
-                    aria-label={t.search.dateLabel}
-                    value={travelDate}
-                    onChange={(e) => setTravelDate(e.target.value)}
-                    className="bg-transparent text-[11px] font-bold text-[#0F172A] focus:outline-none num-tabular"
-                  />
-                </label>
-              </div>
             </form>
+
+            {/* Clean Single-Line Quick Route Shortcuts */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488] mr-1">
+                {lang === 'es' ? 'Populares:' : 'Popular:'}
+              </span>
+              {quickCityTags.map((tag) => (
+                <Link
+                  key={tag.query}
+                  to={`/catalogo?scope=${tag.scope}&q=${encodeURIComponent(tag.query)}`}
+                  className="px-2.5 py-1 rounded-full bg-white hover:bg-[#0D9488] hover:text-white text-[#0F172A] border border-[#0F172A]/10 text-[11px] font-bold transition-colors whitespace-nowrap"
+                >
+                  {tag.label}
+                </Link>
+              ))}
+            </div>
 
             {/* Consistent Cohesive Trust Metrics */}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-[#0F172A]">
@@ -313,6 +322,7 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
                     <img
                       src={prevTour.heroImage}
                       alt={prevTour.shortTitle[lang]}
+                      decoding="async"
                       className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent" />
@@ -342,6 +352,8 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
                         <img
                           src={activeTour.heroImage}
                           alt={activeTour.shortTitle[lang]}
+                          decoding="async"
+                          fetchPriority="high"
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/88 via-[#0F172A]/15 to-transparent" />
@@ -401,6 +413,7 @@ export const BrisaHeroStage: React.FC<BrisaHeroStageProps> = ({ onQuickScopeSele
                     <img
                       src={nextTour.heroImage}
                       alt={nextTour.shortTitle[lang]}
+                      decoding="async"
                       className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent" />

@@ -40,6 +40,7 @@ export const Navbar: React.FC = () => {
   } = useBrisa();
 
   const [openMenu, setOpenMenu] = useState<MegaKey>(null);
+  const [prefsOpen, setPrefsOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<MegaKey>('peru');
@@ -92,6 +93,7 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     setOpenMenu(null);
+    setPrefsOpen(false);
     setMobileOpen(false);
   }, [location.pathname, location.search]);
 
@@ -99,6 +101,7 @@ export const Navbar: React.FC = () => {
     const onEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenMenu(null);
+        setPrefsOpen(false);
         setCartOpen(false);
         setMobileOpen(false);
       }
@@ -106,6 +109,7 @@ export const Navbar: React.FC = () => {
     const onClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setPrefsOpen(false);
       }
     };
     document.addEventListener('keydown', onEsc);
@@ -136,29 +140,32 @@ export const Navbar: React.FC = () => {
         onMouseLeave={() => setOpenMenu(null)}
         className="sticky top-0 z-40 bg-[#FFFEFC]/95 backdrop-blur-md border-b border-[#0F172A]/8"
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-3">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-            <BrandLogoBrisa className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
-            <div>
-              <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] leading-none block">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0">
+            <BrandLogoBrisa className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            <div className="min-w-0">
+              <span className="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-[#0F172A] leading-none block">
                 PERUWAY
               </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0D9488] block mt-0.5">
+              <span className="hidden sm:block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0D9488] mt-0.5">
                 TRAVEL · {t.brandTag}
               </span>
             </div>
           </Link>
 
-          {/* Expanded Multi-Section Navigation + Rich Mega-Menu Triggers */}
-          <nav className="hidden xl:flex items-center gap-5">
+          {/* Streamlined Navigation Links + Mega-Menu Triggers */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
             {/* Mega-Menu Trigger 1: Perú Nacional */}
             <button
               type="button"
-              onMouseEnter={() => setOpenMenu('peru')}
+              onMouseEnter={() => {
+                setOpenMenu('peru');
+                setPrefsOpen(false);
+              }}
               onClick={() => setOpenMenu((m) => (m === 'peru' ? null : 'peru'))}
               aria-expanded={openMenu === 'peru'}
-              className={`inline-flex items-center gap-1 py-2 text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 py-2 text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 openMenu === 'peru' ? 'text-[#0D9488]' : 'text-[#0F172A]/85 hover:text-[#0D9488]'
               }`}
             >
@@ -173,10 +180,13 @@ export const Navbar: React.FC = () => {
             {/* Mega-Menu Trigger 2: Internacionales */}
             <button
               type="button"
-              onMouseEnter={() => setOpenMenu('mundo')}
+              onMouseEnter={() => {
+                setOpenMenu('mundo');
+                setPrefsOpen(false);
+              }}
               onClick={() => setOpenMenu((m) => (m === 'mundo' ? null : 'mundo'))}
               aria-expanded={openMenu === 'mundo'}
-              className={`inline-flex items-center gap-1 py-2 text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 py-2 text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 openMenu === 'mundo' ? 'text-[#F97316]' : 'text-[#0F172A]/85 hover:text-[#F97316]'
               }`}
             >
@@ -188,17 +198,20 @@ export const Navbar: React.FC = () => {
               />
             </button>
 
-            {/* Mega-Menu Trigger 3: Estilos de Viaje */}
+            {/* Mega-Menu Trigger 3: Estilos */}
             <button
               type="button"
-              onMouseEnter={() => setOpenMenu('styles')}
+              onMouseEnter={() => {
+                setOpenMenu('styles');
+                setPrefsOpen(false);
+              }}
               onClick={() => setOpenMenu((m) => (m === 'styles' ? null : 'styles'))}
               aria-expanded={openMenu === 'styles'}
-              className={`inline-flex items-center gap-1 py-2 text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 py-2 text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 openMenu === 'styles' ? 'text-[#0D9488]' : 'text-[#0F172A]/85 hover:text-[#0D9488]'
               }`}
             >
-              <span>{lang === 'es' ? 'Estilos de Viaje' : 'Travel Styles'}</span>
+              <span>{lang === 'es' ? 'Estilos' : 'Styles'}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${
                   openMenu === 'styles' ? 'rotate-180 text-[#0D9488]' : ''
@@ -206,21 +219,11 @@ export const Navbar: React.FC = () => {
               />
             </button>
 
-            {/* Section Link 4: Radar Aéreo */}
-            <button
-              type="button"
-              onMouseEnter={() => setOpenMenu(null)}
-              onClick={handleRadarNav}
-              className="py-2 text-sm font-bold text-[#0F172A]/85 hover:text-[#0D9488] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {lang === 'es' ? 'Mapa Aéreo' : 'Flight Radar'}
-            </button>
-
-            {/* Section Link 5: Catálogo */}
+            {/* Section Link 4: Catálogo */}
             <Link
               to="/catalogo"
               onMouseEnter={() => setOpenMenu(null)}
-              className={`py-2 text-sm font-bold transition-colors whitespace-nowrap ${
+              className={`py-2 text-[13px] font-bold transition-colors whitespace-nowrap ${
                 location.pathname === '/catalogo' && !location.search
                   ? 'text-[#0D9488] underline decoration-2 underline-offset-8'
                   : 'text-[#0F172A]/85 hover:text-[#0D9488]'
@@ -229,11 +232,11 @@ export const Navbar: React.FC = () => {
               {t.nav.all}
             </Link>
 
-            {/* Section Link 6: Nosotros */}
+            {/* Section Link 5: Nosotros */}
             <Link
               to="/nosotros"
               onMouseEnter={() => setOpenMenu(null)}
-              className={`py-2 text-sm font-bold transition-colors whitespace-nowrap ${
+              className={`py-2 text-[13px] font-bold transition-colors whitespace-nowrap ${
                 location.pathname === '/nosotros'
                   ? 'text-[#0D9488] underline decoration-2 underline-offset-8'
                   : 'text-[#0F172A]/85 hover:text-[#0D9488]'
@@ -243,67 +246,89 @@ export const Navbar: React.FC = () => {
             </Link>
           </nav>
 
-          {/* Right Utilities: ES/EN + Currency + Cart + Plan CTA + Mobile Menu */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* ES / EN Toggle */}
-            <div
-              role="group"
-              aria-label="Language / Idioma"
-              className="flex items-center bg-[#ECFEFF] border border-[#0D9488]/25 rounded-full p-0.5 text-[11px] font-bold"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#0D9488] ml-1.5 mr-1 hidden sm:block" />
+          {/* Compact Right Utilities: Unified ES·USD Popover + Cart Icon + Planner CTA */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* Unified Language & Currency Dropdown */}
+            <div className="relative">
               <button
                 type="button"
-                onClick={() => setLang('es')}
-                aria-pressed={lang === 'es'}
-                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
-                  lang === 'es' ? 'bg-[#0D9488] text-white' : 'text-[#475569] hover:text-[#0F172A]'
-                }`}
+                onClick={() => {
+                  setOpenMenu(null);
+                  setPrefsOpen((v) => !v);
+                }}
+                aria-expanded={prefsOpen}
+                aria-label="Language and currency preferences"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#F8FAFC] hover:bg-white border border-[#0F172A]/12 text-[#0F172A] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer num-tabular"
               >
-                ES
+                <Globe className="w-3.5 h-3.5 text-[#0D9488] hidden sm:block" />
+                <span className="uppercase">{lang}</span>
+                <span className="text-[#0F172A]/25">·</span>
+                <span>{currency}</span>
+                <ChevronDown
+                  className={`w-3 h-3 text-[#475569] transition-transform ${prefsOpen ? 'rotate-180' : ''}`}
+                />
               </button>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-pressed={lang === 'en'}
-                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
-                  lang === 'en' ? 'bg-[#0D9488] text-white' : 'text-[#475569] hover:text-[#0F172A]'
-                }`}
-              >
-                EN
-              </button>
+
+              {prefsOpen && (
+                <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl border border-[#0F172A]/12 shadow-xl p-3 space-y-3 z-50 text-left">
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488] block">
+                      {lang === 'es' ? 'Idioma' : 'Language'}
+                    </span>
+                    <div className="grid grid-cols-2 gap-1 bg-[#F8FAFC] p-1 rounded-xl border border-[#0F172A]/8 text-xs font-bold">
+                      <button
+                        type="button"
+                        onClick={() => setLang('es')}
+                        className={`py-1.5 rounded-lg transition-colors cursor-pointer ${
+                          lang === 'es' ? 'bg-[#0D9488] text-white' : 'text-[#475569] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        Español
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLang('en')}
+                        className={`py-1.5 rounded-lg transition-colors cursor-pointer ${
+                          lang === 'en' ? 'bg-[#0D9488] text-white' : 'text-[#475569] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        English
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F97316] block">
+                      {lang === 'es' ? 'Moneda' : 'Currency'}
+                    </span>
+                    <div className="grid grid-cols-3 gap-1 bg-[#F8FAFC] p-1 rounded-xl border border-[#0F172A]/8 text-xs font-bold num-tabular">
+                      {(['USD', 'PEN', 'EUR'] as CurrencyCode[]).map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setCurrency(c)}
+                          className={`py-1.5 rounded-lg transition-colors cursor-pointer ${
+                            currency === c ? 'bg-[#0F172A] text-white' : 'text-[#475569] hover:text-[#0F172A]'
+                          }`}
+                        >
+                          {c}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Currency Switcher */}
-            <div
-              role="group"
-              aria-label="Currency"
-              className="hidden md:flex items-center bg-[#FFF7ED] border border-[#F97316]/25 rounded-full p-0.5 text-[11px] font-bold num-tabular"
-            >
-              {(['USD', 'PEN', 'EUR'] as CurrencyCode[]).map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCurrency(c)}
-                  className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
-                    currency === c ? 'bg-[#0F172A] text-white' : 'text-[#475569] hover:text-[#0F172A]'
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-
-            {/* Shopping Cart Button */}
+            {/* Clean Shopping Cart Icon Button */}
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`${t.nav.cart} (${cartSlugs.length})`}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF7ED] border border-[#0F172A]/12 text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+              className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#FFF7ED] border border-[#0F172A]/12 text-[#0F172A] transition-colors cursor-pointer"
             >
-              <ShoppingCart className="w-4 h-4 text-[#F97316]" />
-              <span className="hidden sm:inline">{t.nav.cart}</span>
-              <span className="num-tabular px-1.5 py-0.5 rounded-full bg-[#F97316] text-white text-[11px] leading-none">
+              <ShoppingCart className="w-4 h-4 text-[#0F172A]" />
+              <span className="num-tabular absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F97316] text-white text-[10px] font-extrabold flex items-center justify-center leading-none border-2 border-white">
                 {cartSlugs.length}
               </span>
             </button>
@@ -322,7 +347,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Menu"
-              className="xl:hidden p-2 rounded-full bg-[#ECFEFF] border border-[#0D9488]/20 text-[#0F172A] cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full bg-[#F8FAFC] border border-[#0F172A]/12 text-[#0F172A] cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -339,7 +364,7 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden xl:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-lg border-b border-[#0F172A]/12 shadow-xl"
+              className="hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-lg border-b border-[#0F172A]/12 shadow-xl"
             >
               <div className="max-w-[1440px] mx-auto px-8 py-6">
                 {openMenu === 'peru' && (
@@ -447,29 +472,46 @@ export const Navbar: React.FC = () => {
                 )}
 
                 {openMenu === 'styles' && (
-                  <div className="grid grid-cols-5 gap-3">
-                    {styleLinks.map((st) => {
-                      const Icon = st.icon;
-                      return (
-                        <Link
-                          key={st.id}
-                          to={`/catalogo?style=${st.id}`}
-                          className="group p-4 rounded-2xl bg-[#FFFEFC] hover:bg-[#F8FAFC] border border-[#0F172A]/10 hover:border-[#0D9488]/40 transition-all space-y-2.5"
-                        >
-                          <div
-                            className={`w-10 h-10 rounded-xl ${st.badgeBg} flex items-center justify-center`}
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-5 gap-3">
+                      {styleLinks.map((st) => {
+                        const Icon = st.icon;
+                        return (
+                          <Link
+                            key={st.id}
+                            to={`/catalogo?style=${st.id}`}
+                            className="group p-4 rounded-2xl bg-[#FFFEFC] hover:bg-[#F8FAFC] border border-[#0F172A]/10 hover:border-[#0D9488]/40 transition-all space-y-2.5"
                           >
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <span className="font-display text-sm font-extrabold text-[#0F172A] group-hover:text-[#0D9488] block">
-                              {st.title}
-                            </span>
-                            <span className="text-xs text-[#475569] block mt-0.5">{st.sub}</span>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                            <div
+                              className={`w-10 h-10 rounded-xl ${st.badgeBg} flex items-center justify-center`}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <span className="font-display text-sm font-extrabold text-[#0F172A] group-hover:text-[#0D9488] block">
+                                {st.title}
+                              </span>
+                              <span className="text-xs text-[#475569] block mt-0.5">{st.sub}</span>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                    <div className="pt-3 border-t border-[#0F172A]/8 flex items-center justify-between">
+                      <span className="text-xs text-[#475569] font-medium">
+                        {lang === 'es'
+                          ? '¿Prefieres explorar nuestras rutas aéreas desde Lima en el mapa interactivo?'
+                          : 'Prefer to explore our flight routes from Lima on the interactive map?'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleRadarNav}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] hover:bg-[#0D9488] hover:text-white border border-[#0F172A]/10 text-xs font-bold text-[#0F172A] transition-colors cursor-pointer"
+                      >
+                        <Plane className="w-3.5 h-3.5" />
+                        <span>{lang === 'es' ? 'Abrir Mapa Aéreo' : 'Open Flight Radar'}</span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -487,7 +529,7 @@ export const Navbar: React.FC = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="xl:hidden overflow-hidden bg-white border-b border-[#0F172A]/10 max-h-[82vh] overflow-y-auto"
+              className="lg:hidden overflow-hidden bg-white border-b border-[#0F172A]/10 max-h-[82vh] overflow-y-auto"
             >
               <div className="px-4 py-4 space-y-3">
                 {/* Accordion Group 1: Perú Nacional */}
